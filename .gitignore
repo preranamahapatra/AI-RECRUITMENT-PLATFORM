@@ -1,0 +1,7 @@
+﻿node_modules/
+Backend/node_modules/
+Frontend/FrontendNew/node_modules/
+react-app/node_modules/
+react-frontend/node_modules/
+.env
+Backend/.env
