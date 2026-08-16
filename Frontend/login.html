@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LinkNet - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            /* Kelly Green background */
+            background: linear-gradient(
+                135deg,
+                #4CBB17,
+                #228B22
+            );
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 500px;
+
+            /* Baby Pink card */
+            background: #F8C8DC;
+
+            padding: 45px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        h1 {
+            text-align: center;
+
+            font-size: 42px;
+
+            color: #111;
+
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+
+            color: #555;
+
+            font-size: 19px;
+
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            color: #333;
+
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+
+            height: 55px;
+
+            padding: 0 15px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 10px;
+
+            background: white;
+
+            font-size: 17px;
+
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #228B22;
+
+            box-shadow:
+                0 0 0 3px rgba(34, 139, 34, 0.15);
+        }
+
+        .login-btn {
+            width: 100%;
+
+            height: 55px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #228B22;
+
+            color: white;
+
+            font-size: 19px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .login-btn:hover {
+            background: #176b1b;
+        }
+
+        .login-btn:disabled {
+            background: #777;
+
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+
+            margin-top: 18px;
+
+            font-size: 16px;
+
+            font-weight: 600;
+        }
+
+        .register-text {
+            text-align: center;
+
+            margin-top: 24px;
+
+            font-size: 17px;
+
+            color: #222;
+        }
+
+        .register-text a {
+            color: #228B22;
+
+            font-weight: 700;
+
+            text-decoration: none;
+        }
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+
+            .login-container {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .subtitle {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="login-container">
+
+        <h1>LinkNet</h1>
+
+        <p class="subtitle">
+            Login to your account
+        </p>
+
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm">
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button
+                type="submit"
+                class="login-btn"
+                id="loginButton"
+            >
+                Sign In
+            </button>
+
+        </form>
+
+
+        <!-- MESSAGE -->
+
+        <div id="message"></div>
+
+
+        <!-- REGISTER LINK -->
+
+        <p class="register-text">
+
+            Don't have an account?
+
+            <a href="register.html">
+                Register
+            </a>
+
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         LOGIN JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+        const message =
+            document.getElementById("message");
+
+
+        loginForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                /*
+                 * Get email and password
+                 */
+
+                const email =
+                    document
+                    .getElementById("email")
+                    .value
+                    .trim();
+
+                const password =
+                    document
+                    .getElementById("password")
+                    .value;
+
+
+                /*
+                 * Basic validation
+                 */
+
+                if (!email || !password) {
+
+                    message.textContent =
+                        "Please enter your email and password.";
+
+                    message.style.color = "red";
+
+                    return;
+                }
+
+
+                /*
+                 * Disable button while connecting
+                 */
+
+                loginButton.disabled = true;
+
+                loginButton.textContent =
+                    "Signing In...";
+
+
+                try {
+
+                    /*
+                     * CONNECT FRONTEND TO BACKEND
+                     *
+                     * This sends a POST request to:
+                     *
+                     * http://localhost:5000/api/auth/login
+                     */
+
+                    const response = await fetch(
+                        "http://localhost:5000/api/auth/login",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                email: email,
+                                password: password
+                            })
+                        }
+                    );
+
+
+                    /*
+                     * Read backend response
+                     */
+
+                    const data =
+                        await response.json();
+
+
+                    console.log(
+                        "Backend response:",
+                        data
+                    );
+
+
+                    /*
+                     * Login successful
+                     */
+
+                    if (response.ok) {
+
+                        message.textContent =
+                            data.message ||
+                            "Login successful!";
+
+                        message.style.color =
+                            "green";
+
+
+                        /*
+                         * Save user information
+                         * if backend sends it
+                         */
+
+                        if (data.user) {
+
+                            localStorage.setItem(
+                                "user",
+                                JSON.stringify(data.user)
+                            );
+                        }
+
+
+                        /*
+                         * Redirect according to role
+                         */
+
+                        setTimeout(function() {
+
+                            if (
+                                data.user &&
+                                data.user.role === "recruiter"
+                            ) {
+
+                                window.location.href =
+                                    "recruiter-dashboard.html";
+
+                            } else {
+
+                                window.location.href =
+                                    "candidate-dashboard.html";
+                            }
+
+                        }, 1000);
+
+                    }
+
+
+                    /*
+                     * Login failed
+                     */
+
+                    else {
+
+                        message.textContent =
+                            data.message ||
+                            "Invalid email or password.";
+
+                        message.style.color =
+                            "red";
+                    }
+
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "Backend connection error:",
+                        error
+                    );
+
+
+                    message.textContent =
+                        "Cannot connect to the backend. Make sure the Node.js server is running on port 5000.";
+
+                    message.style.color =
+                        "red";
+                }
+
+
+                /*
+                 * Enable button again
+                 */
+
+                loginButton.disabled = false;
+
+                loginButton.textContent =
+                    "Sign In";
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
